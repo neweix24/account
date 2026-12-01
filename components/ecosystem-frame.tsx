@@ -12,6 +12,8 @@ const serviceLinks = [
   { label: "Connect", href: "https://www.neweix.com/services" },
   { label: "Eixora", href: "https://www.neweix.com/services" },
   { label: "Neweix+", href: "https://www.neweix.com/services" },
+  { label: "Explore", href: "https://www.neweix.com/services" },
+  { label: "Information", href: "https://www.neweix.com/services" },
 ];
 
 const bottomLinks = [
@@ -43,7 +45,7 @@ export function EcosystemFrame({ children }: { children: ReactNode }) {
                   </Link>
                 ))}
                 <div className="menu-divider" />
-                <Link href="/account/security">Security &amp; privacy</Link>
+                <Link href="/account/security">Settings &amp; security</Link>
                 <Link href="/account/sessions">Sessions &amp; devices</Link>
                 <Link href="/legal/terms">Terms of Service</Link>
                 <Link href="/legal/privacy">Privacy Policy</Link>
