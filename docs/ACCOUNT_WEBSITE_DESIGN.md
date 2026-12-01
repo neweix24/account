@@ -22,3 +22,6 @@
 - Search is currently a visual entry point; search indexing and query behavior are not implemented.
 - Service cards use the central Services directory rather than guessed service subdomains.
 - This is a presentation-only change. It does not apply database migrations, change authentication, enable OTP, or deploy the production Worker.
+
+## Review note
+The design branch is based on the identity/profile implementation branch. Merge the identity/profile work first, then merge this UI branch into that branch or retarget it to the updated base before release.
