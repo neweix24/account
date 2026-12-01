@@ -23,5 +23,11 @@
 - Service cards use the central Services directory rather than guessed service subdomains.
 - This is a presentation-only change. It does not apply database migrations, change authentication, enable OTP, or deploy the production Worker.
 
-## Review note
-The design branch is based on the identity/profile implementation branch. Merge the identity/profile work first, then merge this UI branch into that branch or retarget it to the updated base before release.
+## Release gates
+1. Run the repository CI workflow and require successful typecheck, Deno checks/tests, lint, Next.js production build, OpenNext Cloudflare build and Wrangler dry-run.
+2. Merge the identity/profile implementation only after reviewing and testing its Supabase migrations, RLS isolation and staging flows.
+3. Retarget/merge this design change after the identity/profile base is integrated.
+4. Validate the Account routes and responsive UI in a staging deployment using the production-like Cloudflare Worker configuration.
+5. Deploy only after the Cloudflare deployment credentials and rollback procedure are confirmed.
+
+The GitHub connector used for this change did not expose a workflow-dispatch action or a completed CI run. A missing workflow result is not a passing test. No production deployment is claimed by this change.
